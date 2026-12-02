@@ -1,5 +1,5 @@
-use std::cmp::Reverse;
 use advent_of_code::parse_ints;
+use std::cmp::Reverse;
 use std::collections::HashMap;
 
 advent_of_code::solution!(1);
