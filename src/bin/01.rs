@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use advent_of_code::parse_ints;
 use std::collections::HashMap;
 
@@ -14,8 +15,8 @@ fn get_counted_numbers(input: &str) -> Vec<(i64, usize)> {
     counts.into_iter().collect()
 }
 
-fn multiply_first(items: &Vec<(i64, usize)>, end_index: usize) -> Option<i64> {
-    items[0..end_index]
+fn multiply(items: &[(i64, usize)]) -> Option<i64> {
+    items
         .iter()
         .map(|(num, _)| *num)
         .reduce(|acc, num| acc * num)
@@ -23,14 +24,14 @@ fn multiply_first(items: &Vec<(i64, usize)>, end_index: usize) -> Option<i64> {
 
 pub fn part_one(input: &str) -> Option<i64> {
     let mut counts_vec = get_counted_numbers(input);
-    counts_vec.sort_by(|a, b| b.1.cmp(&a.1));
-    multiply_first(&counts_vec, 3)
+    counts_vec.sort_by_key(|a| Reverse(a.1));
+    multiply(&counts_vec[0..3])
 }
 
 pub fn part_two(input: &str) -> Option<i64> {
     let mut counts_vec = get_counted_numbers(input);
-    counts_vec.sort_by(|a, b| a.1.cmp(&b.1));
-    multiply_first(&counts_vec, 3)
+    counts_vec.sort_by_key(|a| a.1);
+    multiply(&counts_vec[0..3])
 }
 
 #[cfg(test)]
