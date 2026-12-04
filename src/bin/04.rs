@@ -1,4 +1,3 @@
-use anyhow::{Result, anyhow};
 use std::collections::HashSet;
 
 advent_of_code::solution!(4);
@@ -34,7 +33,7 @@ impl From<Barcode> for BarcodeSolution {
         }
 
         for i in barcode.unique_values.len()..barcode.values.len() {
-            if let Ok(solution) = BarcodeSolution::try_find_solution_with_length(&barcode, i) {
+            if let Some(solution) = BarcodeSolution::find_solution_with_length(&barcode, i) {
                 return solution;
             }
         }
@@ -46,7 +45,7 @@ impl From<Barcode> for BarcodeSolution {
 }
 
 impl BarcodeSolution {
-    fn try_find_solution_with_length(barcode: &Barcode, length: usize) -> Result<Self> {
+    fn find_solution_with_length(barcode: &Barcode, length: usize) -> Option<Self> {
         let mut instructions = vec!['?'; length];
 
         for (i, &barcode_char) in barcode
@@ -60,11 +59,11 @@ impl BarcodeSolution {
             if instructions[index] == '?' {
                 instructions[index] = barcode_char;
             } else if instructions[index] != barcode_char {
-                return Err(anyhow!("Not solution found for length {}", length));
+                return None;
             }
         }
 
-        Ok(Self { instructions })
+        Some(Self { instructions })
     }
 }
 
