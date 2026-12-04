@@ -17,6 +17,17 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 <!--- advent_readme_stars table --->
 
 <!--- benchmarking table --->
+## Benchmarks
+
+| Day | Part 1 | Part 2 |
+| :---: | :---: | :---:  |
+| [Day 1](./src/bin/01.rs) | `40.8µs` | `41.5µs` |
+| [Day 2](./src/bin/02.rs) | `17.2µs` | `64.8µs` |
+| [Day 3](./src/bin/03.rs) | `4.6ms` | `11.0ms` |
+| [Day 4](./src/bin/04.rs) | `565.8µs` | `785.0µs` |
+
+**Total: 17.12ms**
+<!--- benchmarking table --->
 ## Usage
 
 ### ➡️ Scaffold a day
