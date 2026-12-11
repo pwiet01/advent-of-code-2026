@@ -29,3 +29,5 @@ dhat-heap.json
 
 data/timings.json
 .idea
+
+.DS_Store

@@ -21,12 +21,13 @@ test_lib = []
 
 [dependencies]
 anyhow = "1.0.105"
+regex = "1.13.2"
+petgraph = "0.8.3"
 
 # Template dependencies
 chrono = { version = "0.4.38", optional = true }
 dhat = { version = "0.3.3", optional = true }
 pico-args = "0.5.0"
-regex = "1.13.2"
 tinyjson = "2.5.1"
 
 # Solution dependencies
