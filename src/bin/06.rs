@@ -52,10 +52,10 @@ impl From<&str> for LightsGraph {
 
 impl LightsGraph {
     fn get_node_or_insert(&mut self, label: &str) -> NodeIndex {
-        self.nodes
+        *self
+            .nodes
             .entry(label.to_string())
             .or_insert_with(|| self.graph.add_node(label.to_string()))
-            .clone()
     }
 
     fn is_corner(&self, node: NodeIndex) -> bool {
@@ -74,7 +74,7 @@ impl LightsGraph {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
 struct Coords(usize, usize);
 
 impl From<(usize, usize)> for Coords {
@@ -96,12 +96,6 @@ impl Sub<Coords> for Coords {
 
     fn sub(self, rhs: Coords) -> Self::Output {
         Coords(self.0 - rhs.0, self.1 - rhs.1)
-    }
-}
-
-impl Default for Coords {
-    fn default() -> Self {
-        Coords(0, 0)
     }
 }
 
@@ -127,7 +121,7 @@ impl Coords {
     }
 
     fn rotate_n_times(&self, grid_size: usize, n: usize) -> Self {
-        let mut coords = self.clone();
+        let mut coords = *self;
         for _ in 0..n {
             coords = coords.rotate_90(grid_size);
         }
@@ -178,7 +172,7 @@ impl LightsGrid {
     }
 
     fn neighbors(&self, node: NodeIndex) -> impl Iterator<Item = NodeIndex> {
-        self.graph.graph.neighbors(node).into_iter()
+        self.graph.graph.neighbors(node)
     }
 
     fn placed_neighbors(&self, node: NodeIndex) -> Vec<(&NodeIndex, &Coords)> {
@@ -243,7 +237,7 @@ impl LightsGrid {
         self.graph
             .nodes
             .get(node_label)
-            .map(|index| self.coords_by_node.get(index).unwrap().clone())
+            .map(|index| *self.coords_by_node.get(index).unwrap())
     }
 
     fn verify_light_coords(
